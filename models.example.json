@@ -1,0 +1,29 @@
+{
+  "part_status": {
+    "kind": "yolo",
+    "weights": "models/best.pt",
+    "confidence": 0.25,
+    "image_size": 640,
+    "device": "auto",
+    "class_rules": {
+      "hole": {"decision": "OK", "min": 1, "max": 8},
+      "spot": {"decision": "OK", "min": 1, "max": 8},
+      "defect": {"decision": "NG"}
+    }
+  },
+  "part_count": {
+    "kind": "yolo",
+    "weights": "models/best.pt",
+    "confidence": 0.25,
+    "image_size": 640,
+    "device": "auto",
+    "measurement_class": "hole"
+  },
+  "size_reading": {
+    "kind": "ocr"
+  },
+  "label_status": {
+    "kind": "ocr",
+    "expected_text": "PASS"
+  }
+}

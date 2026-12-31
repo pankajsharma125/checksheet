@@ -1,0 +1,16 @@
+[Unit]
+Description=Odoo Vision Checksheet API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=vision
+Group=vision
+WorkingDirectory=/opt/odoo-vision-api
+EnvironmentFile=-/opt/odoo-vision-api/.env
+ExecStart=/opt/odoo-vision-api/.venv/bin/uvicorn app:app --host 0.0.0.0 --port 8009 --workers 1
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
